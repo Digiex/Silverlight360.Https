@@ -1,6 +1,6 @@
 # Third-party notices
 
-`https360.xex` is built from the two libraries below, and `cacert.pem` is Mozilla's root certificates. They keep their own licenses, not Silverlight360.Https's (`LICENSE.md`). An app that ships `https360.xex` or `cacert.pem` ships these notices with them: a release has them in its `licenses` folder.
+`https360.dll` is built from the two libraries below, and `cacert.pem` is Mozilla's root certificates. They keep their own licenses, not Silverlight360.Https's (`LICENSE.md`). An app that ships `https360.dll` or `cacert.pem` ships these notices with them: a release has them in its `licenses` folder.
 
 ## libcurl
 

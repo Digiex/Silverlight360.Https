@@ -38,7 +38,7 @@
   <ItemGroup>
     <!-- Built by the Makefile in WSL; the package puts them beside default.xex. cacert.pem is Mozilla's roots, for
          public hosts, and test-ca2.crt Mbed TLS's test CA, which tests\https_server.py's certificate is under. -->
-    <Content Include="..\https360.xex"><Link>https360.xex</Link></Content>
+    <Content Include="..\https360.dll"><Link>https360.dll</Link></Content>
     <Content Include="..\cacert.pem"><Link>cacert.pem</Link></Content>
     <Content Include="..\test-ca2.crt"><Link>test-ca2.crt</Link></Content>
   </ItemGroup>

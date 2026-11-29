@@ -1,6 +1,6 @@
 # Silverlight360.Https
 
-HTTP and HTTPS from a [Silverlight360](https://github.com/Digiex/Silverlight360) app on the Xbox 360, with TLS 1.2 and 1.3. It's libcurl 8.23 on Mbed TLS 3.6.7, the xsdk ports [curl-xenon](https://github.com/xenosworks/curl-xenon) and [mbedtls-xenon](https://github.com/xenosworks/mbedtls-xenon), built into a DLL of its own, `https360.xex`, which an app calls from C# through `HttpsClient`.
+HTTP and HTTPS from a [Silverlight360](https://github.com/Digiex/Silverlight360) app on the Xbox 360, with TLS 1.2 and 1.3. It's libcurl 8.23 on Mbed TLS 3.6.7, the xsdk ports [curl-xenon](https://github.com/xenosworks/curl-xenon) and [mbedtls-xenon](https://github.com/xenosworks/mbedtls-xenon), built into a DLL of its own, `https360.dll`, which an app calls from C# through `HttpsClient`.
 
 ```csharp
 using (var client = new HttpsClient())   // checks servers against game:\cacert.pem
@@ -21,7 +21,7 @@ A [release](https://github.com/Digiex/Silverlight360.Https/releases) has what an
 
 | | |
 |---|---|
-| `https360.xex` | The DLL, at base `0x8D000000` |
+| `https360.dll` | The DLL, at base `0x8D000000` |
 | `cacert.pem` | Mozilla's root certificates, which servers are checked against |
 | `Silverlight360.Https.dll`, `Silverlight360.Https.xml` | The C# side, with its documentation for IntelliSense: `HttpsClient`, and the drop-in for the platform's `WebClient` and `HttpWebRequest`. It needs Silverlight360.Common, which an app built with Silverlight360 has |
 | `licenses/`, `THIRD-PARTY-NOTICES.md` | curl's, Mbed TLS's and Mozilla's licenses, which go with the DLL |

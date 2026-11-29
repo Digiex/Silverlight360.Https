@@ -3,7 +3,7 @@
 An app needs the C# side and two files beside `default.xex`:
 
 - **`Silverlight360.Https.dll`**, the C# side, `HttpsClient` and the drop-in, with `Silverlight360.Https.xml` beside it for IntelliSense: a reference to the release's DLL, or a `ProjectReference` to the repository's `csharp/Silverlight360.Https.csproj`.
-- **`https360.xex`** and **`cacert.pem`**, as `Content`.
+- **`https360.dll`** and **`cacert.pem`**, as `Content`.
 
 The C# side uses `NativeBuffer` from Silverlight360's [common library](https://digiex.github.io/Silverlight360/common-library/), Silverlight360.Common, for the memory the DLL reads and writes. An app built with Silverlight360 references that library already, and its build puts `Silverlight360.Common.dll` in the package.
 
@@ -15,7 +15,7 @@ In the app's project, as `sample/HttpsSample.csproj` has them:
   <!-- or, from a release: <Reference Include="Silverlight360.Https"><HintPath>..\Silverlight360.Https\Silverlight360.Https.dll</HintPath></Reference> -->
 </ItemGroup>
 <ItemGroup>
-  <Content Include="..\Silverlight360.Https\https360.xex"><Link>https360.xex</Link></Content>
+  <Content Include="..\Silverlight360.Https\https360.dll"><Link>https360.dll</Link></Content>
   <Content Include="..\Silverlight360.Https\cacert.pem"><Link>cacert.pem</Link></Content>
 </ItemGroup>
 ```

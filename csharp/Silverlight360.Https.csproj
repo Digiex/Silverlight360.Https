@@ -4,7 +4,7 @@
     documentation: HttpsClient and the drop-in for WebClient and
     HttpWebRequest. It uses NativeBuffer from Silverlight360.Common, which the
     SDK's targets reference. An app references this project (or the DLL from a
-    release) and puts https360.xex and cacert.pem beside default.xex.
+    release) and puts https360.dll and cacert.pem beside default.xex.
   -->
   <!-- Silverlight360's folder, as tools\Configure.ps1 found it. -->
   <Import Project="..\config.props" Condition="Exists('..\config.props')" />

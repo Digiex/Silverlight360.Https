@@ -6,7 +6,7 @@ using Silverlight360;
 namespace Silverlight360.Https
 {
     /// <summary>
-    /// HTTP and HTTPS requests from the console with https360.xex, libcurl
+    /// HTTP and HTTPS requests from the console with https360.dll, libcurl
     /// on Mbed TLS (TLS 1.2 and 1.3), which goes in the package beside
     /// default.xex with cacert.pem, the root certificates servers are checked
     /// against. A client keeps its connections open between requests, so a
@@ -25,7 +25,7 @@ namespace Silverlight360.Https
         /// <summary>Mozilla's root certificates in the app's own folder.</summary>
         public const string DefaultCaFile = @"game:\cacert.pem";
 
-        private const string Module = "https360.xex";
+        private const string Module = "https360.dll";
 
         // src/https.c's Transfer, big-endian.
         private const int CancelOffset = 0;

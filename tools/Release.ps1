@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Builds https360.xex from scratch and publishes it on GitHub Releases, with what an app needs beside it.
+Builds https360.dll from scratch and publishes it on GitHub Releases, with what an app needs beside it.
 
 .DESCRIPTION
 As Silverdash360's and XboxNGen's tools\Release.ps1 do:
@@ -12,7 +12,7 @@ As Silverdash360's and XboxNGen's tools\Release.ps1 do:
    dll-modules build and its toolchain (config.mk), and the submodules in deps\, which must be at the commits this
    one records.
 4. Silverlight360.Https.dll and Silverlight360.Https.xml are built from csharp\Silverlight360.Https.csproj by Silverlight360's tools\Build-XboxApp.ps1.
-5. build\release\Silverlight360.Https-<version>.zip has, in a Silverlight360.Https folder, https360.xex, cacert.pem, Silverlight360.Https.dll and
+5. build\release\Silverlight360.Https-<version>.zip has, in a Silverlight360.Https folder, https360.dll, cacert.pem, Silverlight360.Https.dll and
    Silverlight360.Https.xml, README.md, LICENSE.md, THIRD-PARTY-NOTICES.md, licenses\ and BUILD.txt: what
    was built from what.
 6. The release's notes are the commits since the last release, and the zip is its file.
@@ -94,7 +94,7 @@ Write-Host ("Version $Version" + $(if ($last) { ", after $($last.Tag)" } else { 
 # 3. The DLL, from scratch.
 wsl --cd $root -e bash -lc 'set -e; make clean; make -j$(nproc)'
 if ($LASTEXITCODE) { throw 'The build failed.' }
-foreach ($built in 'https360.xex', 'cacert.pem') {
+foreach ($built in 'https360.dll', 'cacert.pem') {
     if (-not (Test-Path -LiteralPath (Join-Path $root $built))) { throw "The build made no $built." }
 }
 $toolchainName = wsl -e bash -lc "${toolchain}gcc --version | head -n 1"
@@ -112,7 +112,7 @@ $out = Join-Path $root 'build\release'
 $staging = Join-Path $out 'Silverlight360.Https'
 if (Test-Path -LiteralPath $out) { Remove-Item -LiteralPath $out -Recurse -Force }
 $files = @(Invoke-Git ls-files README.md LICENSE.md THIRD-PARTY-NOTICES.md licenses) +
-    'https360.xex', 'cacert.pem'
+    'https360.dll', 'cacert.pem'
 foreach ($f in $files) {
     $to = Join-Path $staging $f
     $null = New-Item -ItemType Directory (Split-Path $to -Parent) -Force
@@ -131,12 +131,12 @@ Built from commit $($commit.Substring(0, 12)), with:
 - $toolchainName
 - Silverlight360 $(Get-Commit $sdk), for Silverlight360.Https.dll
 
-https360.xex is the DLL, at base 0x8D000000, and cacert.pem Mozilla's root certificates, which it checks
+https360.dll is the DLL, at base 0x8D000000, and cacert.pem Mozilla's root certificates, which it checks
 servers against: both go beside an app's default.xex. Silverlight360.Https.dll is the C# side, HttpsClient and the
 drop-in for WebClient and HttpWebRequest, with Silverlight360.Https.xml, its documentation for IntelliSense; it needs
 Silverlight360.Common, which an app built with Silverlight360 has. See https://digiex.github.io/Silverlight360.Https/using/.
 
-The licenses in licenses\ and THIRD-PARTY-NOTICES.md go with https360.xex and cacert.pem.
+The licenses in licenses\ and THIRD-PARTY-NOTICES.md go with https360.dll and cacert.pem.
 "@
 Write-Utf8 (Join-Path $staging 'BUILD.txt') ($build -split "`r?`n")
 $zip = Join-Path $out "Silverlight360.Https-$Version.zip"
@@ -151,7 +151,7 @@ foreach ($candidate in ($released | Sort-Object Version -Descending)) {
 $range = if ($previous) { "$previous..$commit" } else { $commit }
 $notes = @(if ($previous) { "## Changes since $previous" } else { '## Changes' }) + ''
 $notes += Invoke-Git log $range --no-merges --format='- %s (%h)'
-$notes += '', ("From $($commit.Substring(0, 7)). The zip has https360.xex and cacert.pem, to go beside an app's " +
+$notes += '', ("From $($commit.Substring(0, 7)). The zip has https360.dll and cacert.pem, to go beside an app's " +
     'default.xex, Silverlight360.Https.dll with its XML documentation, and the licenses that go with them: see ' +
     'BUILD.txt in it.')
 $notesFile = Join-Path $out 'notes.md'

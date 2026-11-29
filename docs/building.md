@@ -25,7 +25,7 @@ Then, in WSL, in the repository's folder. The first build compiles both librarie
 make -j$(nproc)
 ```
 
-That writes `https360.xex` (1.7 MB). It also copies in `cacert.pem`, Mozilla's roots as mbedtls-xenon has them, and `test-ca2.crt`, Mbed TLS's test CA, for the sample. After changing a port, run `cmake --build build/deps` and then `make`; `make clean` starts over. The Makefile's `XSDK`, `TOOLCHAIN`, `ELF2XEX`, `MBEDTLS_XENON` and `CURL_XENON` can be given on its command line to build with something else.
+That writes `https360.dll` (1.7 MB). It also copies in `cacert.pem`, Mozilla's roots as mbedtls-xenon has them, and `test-ca2.crt`, Mbed TLS's test CA, for the sample. After changing a port, run `cmake --build build/deps` and then `make`; `make clean` starts over. The Makefile's `XSDK`, `TOOLCHAIN`, `ELF2XEX`, `MBEDTLS_XENON` and `CURL_XENON` can be given on its command line to build with something else.
 
 To move a port to a newer commit: check it out in `deps/<port>`, build and test, and commit the submodule.
 

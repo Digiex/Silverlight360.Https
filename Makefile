@@ -1,4 +1,4 @@
-# Builds https360.xex, libcurl on Mbed TLS in an Xbox 360 DLL, with xsdk's toolchain. In WSL: make
+# Builds https360.dll, libcurl on Mbed TLS in an Xbox 360 DLL, with xsdk's toolchain. In WSL: make
 # XSDK is an xsdk checkout with elf2xex --title-dll and a built libxsdk.a, the dll-modules build XboxNGen uses, and
 # TOOLCHAIN its compiler's prefix: tools/Configure.ps1 finds or sets them up and writes them to config.mk.
 # MBEDTLS_XENON and CURL_XENON are the two ports, the submodules in deps/ unless given.
@@ -24,7 +24,7 @@ LIBS := -Wl,--start-group $(DEP_LIBS) $(XSDK)/build/libxsdk.a -lc -lm -lgcc -Wl,
 
 # Beside it in a package: Mozilla's roots, as mbedtls-xenon has them, and Mbed TLS's test CA, which
 # tests/https_server.py's certificate is under, for the sample.
-all: https360.xex cacert.pem test-ca2.crt
+all: https360.dll cacert.pem test-ca2.crt
 
 # As LF whatever the checkout's line endings: a Windows checkout of the submodule has CRLF.
 cacert.pem: $(MBEDTLS_XENON)/programs/xsdk/cacert.pem
@@ -33,7 +33,7 @@ cacert.pem: $(MBEDTLS_XENON)/programs/xsdk/cacert.pem
 test-ca2.crt: $(MBEDTLS_XENON)/framework/data_files/test-ca2.crt
 	tr -d '\r' < $< > $@
 
-https360.xex: $(BUILD)/https360.elf
+https360.dll: $(BUILD)/https360.elf
 	@grep -q -e '--title-dll' $(ELF2XEX) || { echo "$(ELF2XEX) has no --title-dll: use xsdk's dll-modules build" \
 		"(https://github.com/jessenic/xsdk), which tools/Configure.ps1 finds or clones."; exit 1; }
 	python3 $(ELF2XEX) --title-dll $< $@
@@ -60,6 +60,6 @@ $(BUILD):
 	mkdir -p $(BUILD)
 
 clean:
-	rm -rf $(BUILD) https360.xex cacert.pem test-ca2.crt
+	rm -rf $(BUILD) https360.dll cacert.pem test-ca2.crt
 
 .PHONY: all clean

@@ -87,10 +87,10 @@ In addition to the terms above, the licensor grants the licenses above only
 on this condition: any project made with the software must include a visible
 reference to https://github.com/Digiex/Silverlight360.Https in its documentation, credits
 or "about" information. A project made with the software includes an app
-shipped with https360.xex or HttpsClient.cs, and any work based on its code
+shipped with https360.dll or HttpsClient.cs, and any work based on its code
 or documentation.
 
 This condition applies only to the software in this repository. It doesn't
-cover libcurl, Mbed TLS or Mozilla's root certificates, which https360.xex
+cover libcurl, Mbed TLS or Mozilla's root certificates, which https360.dll
 and cacert.pem are built from and which keep their own licenses; see
 THIRD-PARTY-NOTICES.md.

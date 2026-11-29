@@ -32,7 +32,7 @@ What passed in xenia-edge, 2026-11-02: all 31 checks; the heap peaked at 1.9 MB.
 
 ## On a console
 
-Before an app calls a new build, check that the console loads it: a DllImport of a module that can't load turns into a call through null, which can power the console off. The CLR loads a DllImport module as `GAME:\<name>` with `XexLoadImage` flags 9; Silverdash360's debug server does the same with `xex.probe GAME:\https360.xex 9`, then unloads it.
+Before an app calls a new build, check that the console loads it: a DllImport of a module that can't load turns into a call through null, which can power the console off. The CLR loads a DllImport module as `GAME:\<name>` with `XexLoadImage` flags 9; Silverdash360's debug server does the same with `xex.probe GAME:\https360.dll 9`, then unloads it.
 
 What ran on a console, 2026-11-07, inside Silverdash360 (retail kernel 2.0.17559, running unsigned code):
 

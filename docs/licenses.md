@@ -1,8 +1,8 @@
 # Licenses
 
-Silverlight360.Https itself, its C code, `HttpsClient.cs`, its build and its documentation, is licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) with an additional condition: any project made with it must include a visible reference to <https://github.com/Digiex/Silverlight360.Https> in its documentation, credits or "about" information. A project made with it includes an app shipped with `https360.xex` or `HttpsClient.cs`. See [LICENSE.md](https://github.com/Digiex/Silverlight360.Https/blob/master/LICENSE.md).
+Silverlight360.Https itself, its C code, `HttpsClient.cs`, its build and its documentation, is licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) with an additional condition: any project made with it must include a visible reference to <https://github.com/Digiex/Silverlight360.Https> in its documentation, credits or "about" information. A project made with it includes an app shipped with `https360.dll` or `HttpsClient.cs`. See [LICENSE.md](https://github.com/Digiex/Silverlight360.Https/blob/master/LICENSE.md).
 
-`https360.xex` is built from libraries that keep their own licenses, and `cacert.pem` is Mozilla's data. An app that ships them ships their notices with them; a release has them in its `licenses` folder, with [THIRD-PARTY-NOTICES.md](https://github.com/Digiex/Silverlight360.Https/blob/master/THIRD-PARTY-NOTICES.md):
+`https360.dll` is built from libraries that keep their own licenses, and `cacert.pem` is Mozilla's data. An app that ships them ships their notices with them; a release has them in its `licenses` folder, with [THIRD-PARTY-NOTICES.md](https://github.com/Digiex/Silverlight360.Https/blob/master/THIRD-PARTY-NOTICES.md):
 
 | | License | |
 |---|---|---|
