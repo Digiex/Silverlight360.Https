@@ -150,7 +150,7 @@ cd Silverlight360.Https
 <p>Then, in WSL, in the repository's folder. The first build compiles both libraries, about 300 files:</p>
 <pre><code class="language-bash">make -j$(nproc)
 </code></pre>
-<p>That writes <code>https360.xex</code> (1.7 MB). It also copies in <code>cacert.pem</code>, Mozilla's roots as mbedtls-xenon has them, and <code>test-ca2.crt</code>, Mbed TLS's test CA, for the sample. After changing a port, run <code>cmake --build build/deps</code> and then <code>make</code>; <code>make clean</code> starts over. The Makefile's <code>XSDK</code>, <code>TOOLCHAIN</code>, <code>ELF2XEX</code>, <code>MBEDTLS_XENON</code> and <code>CURL_XENON</code> can be given on its command line to build with something else.</p>
+<p>That writes <code>https360.dll</code> (1.7 MB). It also copies in <code>cacert.pem</code>, Mozilla's roots as mbedtls-xenon has them, and <code>test-ca2.crt</code>, Mbed TLS's test CA, for the sample. After changing a port, run <code>cmake --build build/deps</code> and then <code>make</code>; <code>make clean</code> starts over. The Makefile's <code>XSDK</code>, <code>TOOLCHAIN</code>, <code>ELF2XEX</code>, <code>MBEDTLS_XENON</code> and <code>CURL_XENON</code> can be given on its command line to build with something else.</p>
 <p>To move a port to a newer commit: check it out in <code>deps/&lt;port&gt;</code>, build and test, and commit the submodule.</p>
 <h2 id="silverlight360httpsdll">Silverlight360.Https.dll<a class="headerlink" href="#silverlight360httpsdll" title="Permanent link">&para;</a></h2>
 <p>The C# side builds as a Silverlight360 class library, in PowerShell:</p>

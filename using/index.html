@@ -116,7 +116,7 @@
 <p>An app needs the C# side and two files beside <code>default.xex</code>:</p>
 <ul>
 <li><strong><code>Silverlight360.Https.dll</code></strong>, the C# side, <code>HttpsClient</code> and the drop-in, with <code>Silverlight360.Https.xml</code> beside it for IntelliSense: a reference to the release's DLL, or a <code>ProjectReference</code> to the repository's <code>csharp/Silverlight360.Https.csproj</code>.</li>
-<li><strong><code>https360.xex</code></strong> and <strong><code>cacert.pem</code></strong>, as <code>Content</code>.</li>
+<li><strong><code>https360.dll</code></strong> and <strong><code>cacert.pem</code></strong>, as <code>Content</code>.</li>
 </ul>
 <p>The C# side uses <code>NativeBuffer</code> from Silverlight360's <a href="https://digiex.github.io/Silverlight360/common-library/">common library</a>, Silverlight360.Common, for the memory the DLL reads and writes. An app built with Silverlight360 references that library already, and its build puts <code>Silverlight360.Common.dll</code> in the package.</p>
 <p>In the app's project, as <code>sample/HttpsSample.csproj</code> has them:</p>
@@ -125,7 +125,7 @@
   &lt;!-- or, from a release: &lt;Reference Include=&quot;Silverlight360.Https&quot;&gt;&lt;HintPath&gt;..\Silverlight360.Https\Silverlight360.Https.dll&lt;/HintPath&gt;&lt;/Reference&gt; --&gt;
 &lt;/ItemGroup&gt;
 &lt;ItemGroup&gt;
-  &lt;Content Include=&quot;..\Silverlight360.Https\https360.xex&quot;&gt;&lt;Link&gt;https360.xex&lt;/Link&gt;&lt;/Content&gt;
+  &lt;Content Include=&quot;..\Silverlight360.Https\https360.dll&quot;&gt;&lt;Link&gt;https360.dll&lt;/Link&gt;&lt;/Content&gt;
   &lt;Content Include=&quot;..\Silverlight360.Https\cacert.pem&quot;&gt;&lt;Link&gt;cacert.pem&lt;/Link&gt;&lt;/Content&gt;
 &lt;/ItemGroup&gt;
 </code></pre>

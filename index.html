@@ -111,7 +111,7 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="silverlight360https">Silverlight360.Https<a class="headerlink" href="#silverlight360https" title="Permanent link">&para;</a></h1>
-<p>HTTP and HTTPS from a <a href="https://github.com/Digiex/Silverlight360">Silverlight360</a> app on the Xbox 360, with TLS 1.2 and 1.3. It's libcurl 8.23 on Mbed TLS 3.6.7, the xsdk ports <a href="https://github.com/xenosworks/curl-xenon">curl-xenon</a> and <a href="https://github.com/xenosworks/mbedtls-xenon">mbedtls-xenon</a>, built into a DLL of its own, <code>https360.xex</code>, which an app calls from C# through <code>HttpsClient</code>.</p>
+<p>HTTP and HTTPS from a <a href="https://github.com/Digiex/Silverlight360">Silverlight360</a> app on the Xbox 360, with TLS 1.2 and 1.3. It's libcurl 8.23 on Mbed TLS 3.6.7, the xsdk ports <a href="https://github.com/xenosworks/curl-xenon">curl-xenon</a> and <a href="https://github.com/xenosworks/mbedtls-xenon">mbedtls-xenon</a>, built into a DLL of its own, <code>https360.dll</code>, which an app calls from C# through <code>HttpsClient</code>.</p>
 <pre><code class="language-csharp">using (var client = new HttpsClient())   // checks servers against game:\cacert.pem
 {
     // On a thread of its own: requests block until the response is in.
@@ -133,7 +133,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>https360.xex</code></td>
+<td><code>https360.dll</code></td>
 <td>The DLL, at base <code>0x8D000000</code></td>
 </tr>
 <tr>
@@ -218,5 +218,5 @@
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-11-23 10:18:27.052948+00:00
+Build Date UTC : 2026-11-29 16:21:23.839258+00:00
 -->
